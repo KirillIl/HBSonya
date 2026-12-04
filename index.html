@@ -41,7 +41,7 @@
         .slider {
             position: relative;
             width: 100%;
-            height: 450px; /* Высота под ваши фото */
+            height: 480px; /* Высота картинок */
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 8px 20px rgba(0,0,0,0.15);
@@ -56,6 +56,7 @@
             width: 100%;
             height: 100%;
             opacity: 0;
+            z-index: 1; /* Скрытые слайды на заднем плане */
             transition: opacity 1s ease-in-out;
             display: flex;
             flex-direction: column;
@@ -64,12 +65,13 @@
 
         .slide.active {
             opacity: 1;
+            z-index: 2; /* Активный слайд всегда сверху */
         }
 
         .slide img {
             width: 100%;
             height: 100%;
-            object-fit: cover; /* Чтобы фото красиво заполняли блок */
+            object-fit: cover; 
             position: absolute;
             top: 0;
             left: 0;
@@ -79,17 +81,18 @@
         .wish-text {
             position: relative;
             z-index: 2;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.9);
             padding: 15px;
             margin: 15px;
             border-radius: 15px;
-            font-size: 1.1em;
+            font-size: 1.05em;
             font-weight: 700;
             color: #333;
             backdrop-filter: blur(5px);
             transform: translateY(20px);
             opacity: 0;
             transition: all 0.8s ease-in-out 0.5s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
 
         .slide.active .wish-text {
@@ -131,19 +134,27 @@
         <h1>С Днем Рождения, Соня! 🎉</h1>
         
         <div class="slider">
-            <!-- Слайд 1 -->
-<div class="slide active">
-    <img src="2.webp" alt="Соня с подругами">
-    ...
-<!-- Слайд 2 -->
-<div class="slide">
-    <img src="1.webp" alt="Соня в зеленом платье">
-    ...
-<!-- Слайд 3 -->
-<div class="slide">
-    <img src="2.webp" alt="Соня улыбается">
+            <!-- Слайд 1 (1.webp - Зеленое платье) -->
+            <div class="slide active">
+                <img src="1.webp" alt="Соня в зеленом платье">
+                <div class="wish-text">
+                    Оставайся всегда такой же яркой, озорной и невероятно стильной! Пусть каждый твой день будет наполнен радостью, а планы всегда сбываются с точностью до наоборот в лучшую сторону!
+                </div>
+            </div>
+
+            <!-- Слайд 2 (2.webp - Улыбается) -->
+            <div class="slide">
+                <img src="2.webp" alt="Соня улыбается">
                 <div class="wish-text">
                     Пусть твоя искренняя и лучезарная улыбка сияет каждый день! Желаю огромного счастья, крепкого здоровья, любви и исполнения самых заветных желаний!
+                </div>
+            </div>
+
+            <!-- Слайд 3 (3.webp - С подругами) -->
+            <div class="slide">
+                <img src="3.webp" alt="Соня с подругами">
+                <div class="wish-text">
+                    Желаю тебе море веселья, незабываемых моментов с близкими и времени на приятные женские ритуалы! Пусть жизнь будет такой же легкой и смешной, как на этой фотографии!
                 </div>
             </div>
         </div>
