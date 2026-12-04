@@ -41,7 +41,7 @@
         .slider {
             position: relative;
             width: 100%;
-            height: 480px; /* Высота картинок */
+            height: 480px; /* Высота картинок на ПК */
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 8px 20px rgba(0,0,0,0.15);
@@ -56,7 +56,7 @@
             width: 100%;
             height: 100%;
             opacity: 0;
-            z-index: 1; /* Скрытые слайды на заднем плане */
+            z-index: 1; 
             transition: opacity 1s ease-in-out;
             display: flex;
             flex-direction: column;
@@ -65,13 +65,14 @@
 
         .slide.active {
             opacity: 1;
-            z-index: 2; /* Активный слайд всегда сверху */
+            z-index: 2; 
         }
 
         .slide img {
             width: 100%;
             height: 100%;
             object-fit: cover; 
+            object-position: center; /* Центрируем картинку при обрезке на ПК */
             position: absolute;
             top: 0;
             left: 0;
@@ -126,6 +127,33 @@
             font-size: 1.5em;
             color: #d16b86;
         }
+
+        /* АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ */
+        @media (max-width: 600px) {
+            .greeting-container {
+                padding: 20px 15px; /* Уменьшаем отступы по бокам */
+                width: 92%;
+            }
+            h1 {
+                font-size: 2em; /* Чуть меньше заголовок */
+                margin-bottom: 15px;
+            }
+            .slider {
+                height: 380px; /* Уменьшаем высоту слайдера, чтобы не было гигантских пустот */
+            }
+            .slide img {
+                object-fit: contain; /* ВАЖНО: Показывает фото ЦЕЛИКОМ, без обрезки */
+            }
+            .wish-text {
+                font-size: 0.95em; /* Текст чуть меньше, чтобы влезал на экран */
+                padding: 10px;
+                margin: 10px;
+            }
+            .footer {
+                font-size: 1.3em;
+                margin-top: 15px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -174,20 +202,16 @@
         const dots = document.querySelectorAll('.dot');
 
         function showSlides(n) {
-            // Убираем активный класс со всех
             slides.forEach(slide => slide.classList.remove('active'));
             dots.forEach(dot => dot.classList.remove('active'));
 
-            // Если индекс выходит за рамки, начинаем сначала
             if (n >= slides.length) { slideIndex = 0; }
             if (n < 0) { slideIndex = slides.length - 1; }
 
-            // Добавляем активный класс нужному слайду и точке
             slides[slideIndex].classList.add('active');
             dots[slideIndex].classList.add('active');
         }
 
-        // Автоматическая смена слайдов каждые 5 секунд
         function nextSlide() {
             slideIndex++;
             showSlides(slideIndex);
@@ -195,12 +219,9 @@
 
         let timer = setInterval(nextSlide, 5000);
 
-        // Ручное переключение по точкам
         function currentSlide(n) {
             slideIndex = n;
             showSlides(slideIndex);
-
-            // Перезапускаем таймер, чтобы слайд не сменился сразу после клика
             clearInterval(timer);
             timer = setInterval(nextSlide, 5000);
         }
